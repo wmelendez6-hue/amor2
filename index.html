@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Para Mi Amor, Noemí ❤️</title>
+<meta name="theme-color" content="#14040c">
+<style>
+  :root{
+    --bg1:#0a0206; --bg2:#260816;
+    --white:#fff; --soft:#ffeaf1;
+    --pink:#ff85b3;
+    --rose:#ff3b6b;
+    --gold:#ffd685;
+    --ring:#ff9ebb;
+    --ring2:#ff4d79;
+    --p1:#ff7597; --p2:#9e1136;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html,body{height:100%; margin:0; overflow:hidden}
+  body{
+    font-family: system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    background: radial-gradient(1100px 800px at 50% 20%, var(--bg2), var(--bg1));
+    color:var(--white);
+    user-select:none;
+  }
+
+  /* Estrellas románticas */
+  .stars{
+    position:fixed; inset:-18vh -18vw; z-index:0; pointer-events:none;
+    background-image:
+      radial-gradient(2px 2px at 14% 22%, rgba(255,255,255,.95), transparent 55%),
+      radial-gradient(1.5px 1.5px at 72% 32%, rgba(255,190,210,.85), transparent 55%),
+      radial-gradient(1.5px 1.5px at 34% 68%, rgba(255,255,255,.8), transparent 55%),
+      radial-gradient(1.4px 1.4px at 84% 70%, rgba(255,214,133,.75), transparent 55%),
+      radial-gradient(1.4px 1.4px at 50% 50%, rgba(255,255,255,.85), transparent 55%),
+      radial-gradient(1.8px 1.8px at 20% 82%, rgba(255,120,165,.85), transparent 55%),
+      radial-gradient(1.6px 1.6px at 88% 16%, rgba(255,170,195,.85), transparent 55%);
+    opacity:.75;
+    animation: drift 60s linear infinite;
+  }
+  @keyframes drift{ to{ transform: translateY(24px) } }
+
+  /* Título */
+  .title{
+    position:fixed; top:14px; left:50%; transform:translateX(-50%);
+    width:94vw; text-align:center; z-index:6;
+    font-weight:900; text-transform:uppercase; letter-spacing:.05em;
+    font-size:clamp(22px, 5vw, 46px);
+    color:var(--pink);
+    text-shadow: 0 0 18px rgba(255,59,107,.65), 0 0 38px rgba(255,214,133,.28);
+  }
+
+  /* Escena centrada */
+  .scene{
+    position:fixed; inset:0;
+    display:grid; place-items:center;
+    z-index:1;
+    perspective: 1100px;
+    cursor: grab;
+  }
+  .scene:active{ cursor: grabbing; }
+
+  .space{
+    position:relative;
+    width:min(90vw, 520px);
+    height:min(90vw, 520px);
+    display:grid;
+    place-items:center;
+    transform-style: preserve-3d;
+  }
+
+  /* Planeta y anillos */
+  .planet{
+    position:absolute; inset:0; margin:auto; width:44%; height:44%; border-radius:50%;
+    background:
+      radial-gradient(circle at 35% 32%, rgba(255,255,255,.88) 0 7%, transparent 10% 100%),
+      radial-gradient(circle at 50% 50%, var(--p1), var(--p2));
+    box-shadow: inset -18px -22px 50px rgba(0,0,0,.48),
+                0 0 80px rgba(255,59,107,.35);
+    animation: spin 40s linear infinite;
+    z-index:1;
+  }
+  @keyframes spin{ to{ transform: rotate(360deg) } }
+
+  .ring, .ring-fore{
+    position:absolute; inset:0; margin:auto; border-radius:50%;
+    width:86%; height:86%;
+    transform: rotateX(65deg);
+    background:
+      radial-gradient(ellipse at center,
+        transparent 41%,
+        rgba(255,255,255,0.16) 41.2% 41.8%,
+        var(--ring) 42% 43.5%,
+        var(--ring2) 44% 45.8%,
+        rgba(255,255,255,0.2) 46% 46.5%,
+        transparent 47% 100%);
+    filter: drop-shadow(0 0 14px rgba(255,100,145,.5));
+    animation: ringspin 20s linear infinite;
+  }
+  .ring{ z-index:0; }
+  .ring-fore{
+    z-index:2;
+    -webkit-mask: radial-gradient(ellipse at center, transparent 0 47.4%, black 47.6% 52.4%, transparent 52.6% 100%);
+            mask: radial-gradient(ellipse at center, transparent 0 47.4%, black 47.6% 52.4%, transparent 52.6% 100%);
+  }
+  @keyframes ringspin{ to{ transform: rotateX(65deg) rotate(360deg) } }
+
+  /* Carrusel 360° de tarjetas románticas */
+  .carrusel{
+    position:absolute;
+    width:200px;
+    height:240px;
+    transform-style: preserve-3d;
+    animation: girar360 22s linear infinite;
+    z-index:4;
+  }
+  .scene:hover .carrusel{ animation-play-state: paused; }
+
+  .tarjeta{
+    position:absolute;
+    width:180px;
+    height:220px;
+    left:10px;
+    top:10px;
+    border-radius:16px;
+    background: linear-gradient(135deg, rgba(255,190,210,0.18), rgba(38,8,22,0.58));
+    backdrop-filter: blur(8px);
+    border:1.5px solid rgba(255,133,179,0.5);
+    box-shadow: 0 0 24px rgba(255,59,107,0.38);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:16px;
+    backface-visibility: visible;
+  }
+  .tarjeta .emoji{ font-size:2.7rem; margin-bottom:10px; }
+  .tarjeta p{ font-size:0.95rem; line-height:1.4; color:var(--soft); font-weight:600; }
+
+  .tarjeta:nth-child(1){ transform: rotateY(0deg)   translateZ(225px); }
+  .tarjeta:nth-child(2){ transform: rotateY(60deg)  translateZ(225px); }
+  .tarjeta:nth-child(3){ transform: rotateY(120deg) translateZ(225px); }
+  .tarjeta:nth-child(4){ transform: rotateY(180deg) translateZ(225px); }
+  .tarjeta:nth-child(5){ transform: rotateY(240deg) translateZ(225px); }
+  .tarjeta:nth-child(6){ transform: rotateY(300deg) translateZ(225px); }
+
+  @keyframes girar360{
+    from{ transform: rotateY(0deg); }
+    to{ transform: rotateY(360deg); }
+  }
+
+  /* Controles inferiores */
+  .controls{
+    position:fixed; left:16px; bottom:16px; z-index:7;
+    display:flex; gap:8px; flex-wrap:wrap; align-items:center;
+  }
+  .btn{
+    cursor:pointer;
+    border:1px solid rgba(255,133,179,0.55);
+    background:rgba(34,8,20,0.78);
+    color:#ffe6ef;
+    padding:8px 14px;
+    border-radius:999px;
+    font-size:0.84rem;
+    backdrop-filter: blur(8px);
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    text-decoration:none;
+  }
+  .btn:hover{ background:rgba(255,59,107,0.32); }
+  .btn.active{ background:rgba(255,59,107,0.45); border-color:#ffd685; }
+  label.btn input{ display:none; }
+
+  /* Panel de música */
+  .music-panel{
+    position:fixed;
+    left:16px;
+    bottom:64px;
+    z-index:8;
+    width:min(90vw, 310px);
+    background:rgba(20,5,12,0.94);
+    border:1px solid rgba(255,133,179,0.5);
+    border-radius:16px;
+    padding:12px;
+    display:none;
+    box-shadow:0 12px 34px rgba(0,0,0,0.65);
+    backdrop-filter:blur(10px);
+  }
+  .music-panel.open{ display:block; }
+  .music-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:8px;
+    font-size:0.86rem;
+    font-weight:700;
+    color:#ffd685;
+  }
+  .song-list{
+    display:grid;
+    gap:6px;
+    margin-bottom:10px;
+  }
+  .song-btn{
+    width:100%;
+    text-align:left;
+    padding:8px 10px;
+    border-radius:10px;
+    border:1px solid rgba(255,133,179,0.28);
+    background:rgba(255,255,255,0.06);
+    color:#fff2f6;
+    font-size:0.8rem;
+    cursor:pointer;
+  }
+  .song-btn:hover, .song-btn.selected{
+    background:rgba(255,59,107,0.32);
+    border-color:#ffd685;
+  }
+  .music-note{
+    font-size:0.74rem;
+    color:#ffc8da;
+    line-height:1.35;
+  }
+  .music-note a{ color:#ffd685; }
+
+  /* Mensaje inferior derecho */
+  .note{
+    position:fixed; right:16px; bottom:16px; z-index:6;
+    max-width:min(88vw, 420px);
+    background: rgba(255,180,205,.09);
+    border:1px solid rgba(255,133,179,.32);
+    color:#fff2f6;
+    border-radius:14px; padding:12px 14px; line-height:1.45;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 12px 40px rgba(0,0,0,.42);
+    font-size:clamp(11.5px, 2.2vw, 13.5px);
+  }
+
+  /* Corazones cayendo */
+  .heart{
+    position:fixed;
+    top:-30px;
+    pointer-events:none;
+    z-index:2;
+    animation: caer linear infinite;
+    filter: drop-shadow(0 0 8px rgba(255,59,107,0.6));
+  }
+  @keyframes caer{
+    to{ transform: translateY(108vh) rotate(360deg); }
+  }
+
+  @media (max-width: 720px){
+    .note{ display:none; }
+    .controls{ left:10px; right:10px; bottom:10px; justify-content:center; }
+    .music-panel{ left:10px; bottom:62px; }
+  }
+</style>
+</head>
+<body>
+  <div class="stars"></div>
+
+  <div class="title">PARA MI AMOR, NOEMÍ ❤️</div>
+
+  <div class="scene" id="escena">
+    <div class="space">
+      <div class="ring"></div>
+      <div class="planet"></div>
+      <div class="ring-fore"></div>
+
+      <div class="carrusel" id="carrusel">
+        <div class="tarjeta">
+          <span class="emoji">❤️</span>
+          <p>Desde que llegaste, todo en mi vida brilla distinto.</p>
+        </div>
+        <div class="tarjeta">
+          <span class="emoji">🌹</span>
+          <p>Eres mi pensamiento favorito al despertar y antes de dormir.</p>
+        </div>
+        <div class="tarjeta">
+          <span class="emoji">✨</span>
+          <p>Gracias por tu ternura, tu risa y por caminar a mi lado.</p>
+        </div>
+        <div class="tarjeta">
+          <span class="emoji">💖</span>
+          <p>Contigo aprendí que los momentos simples son los más eternos.</p>
+        </div>
+        <div class="tarjeta">
+          <span class="emoji">🎶</span>
+          <p>Si el amor tuviera canción, sonaría a Luis Miguel junto a ti.</p>
+        </div>
+        <div class="tarjeta">
+          <span class="emoji">💍</span>
+          <p>Te amo, Noemí. Siempre quiero elegirme a tu lado.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="music-panel" id="musicPanel">
+    <div class="music-head">
+      <span>🎤 Dedicatoria Luis Miguel</span>
+      <button class="song-btn" style="width:auto;padding:2px 8px;" id="closePanelBtn">✕</button>
+    </div>
+    <div class="song-list">
+      <button class="song-btn selected" data-track="bolero">🎹 Bolero Instrumental (sin internet)</button>
+      <a class="song-btn" href="https://www.youtube.com/results?search_query=Luis+Miguel+La+Incondicional" target="_blank" rel="noopener">▶️ Abrir: La Incondicional (YouTube)</a>
+      <a class="song-btn" href="https://www.youtube.com/results?search_query=Luis+Miguel+Hasta+Que+Me+Olvides" target="_blank" rel="noopener">▶️ Abrir: Hasta Que Me Olvides (YouTube)</a>
+      <a class="song-btn" href="https://www.youtube.com/results?search_query=Luis+Miguel+Sabor+a+Mi" target="_blank" rel="noopener">▶️ Abrir: Sabor a Mí (YouTube)</a>
+    </div>
+    <div class="music-note">
+      Nota: YouTube bloquea <code>listType=search</code> dentro de archivos HTML descargados (por eso no jalaba). Usa <strong>Tu MP3</strong> para que suene directo adentro sin salir de la página.
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn active" id="musicBtn">🎵 Música</button>
+    <button class="btn" id="panelBtn">🎤 Luis Miguel</button>
+    <label class="btn">
+      📁 Tu MP3
+      <input type="file" id="audioFile" accept="audio/*">
+    </label>
+    <button class="btn" id="burstBtn">❤️ Corazones</button>
+  </div>
+
+  <audio id="customAudio" loop></audio>
+
+  <div class="note">
+    Noemí, eres lo más bonito que me ha pasado. Gracias por tu amor, tu paciencia y tu corazón tan grande.
+    Hoy y siempre, te amo con toda mi alma. ❤️
+  </div>
+
+<script>
+  // --- Corazones flotando/cayendo ---
+  const items = ["❤️", "💖", "💕", "💗", "🌹", "✨"];
+  function createHeart() {
+    const el = document.createElement("div");
+    el.className = "heart";
+    el.textContent = items[Math.floor(Math.random() * items.length)];
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.fontSize = (16 + Math.random() * 18) + "px";
+    el.style.animationDuration = (4.5 + Math.random() * 4.5) + "s";
+    el.style.animationDelay = (Math.random() * 2.2) + "s";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 11000);
+  }
+  for (let i = 0; i < 26; i++) createHeart();
+  setInterval(createHeart, 820);
+
+  document.getElementById("burstBtn").addEventListener("click", () => {
+    for (let i = 0; i < 18; i++) createHeart();
+  });
+
+  // --- Control manual de giro 360° ---
+  const escena = document.getElementById("escena");
+  const carrusel = document.getElementById("carrusel");
+  let arrastrando = false, inicioX = 0, rotacionActual = 0;
+
+  const iniciar = (x) => {
+    arrastrando = true;
+    inicioX = x;
+    carrusel.style.animation = "none";
+  };
+  const mover = (x) => {
+    if (!arrastrando) return;
+    const deltaX = x - inicioX;
+    inicioX = x;
+    rotacionActual += deltaX * 0.55;
+    carrusel.style.transform = `rotateY(${rotacionActual}deg)`;
+  };
+  const terminar = () => { arrastrando = false; };
+
+  escena.addEventListener("mousedown", (e) => iniciar(e.clientX));
+  window.addEventListener("mousemove", (e) => mover(e.clientX));
+  window.addEventListener("mouseup", terminar);
+  escena.addEventListener("touchstart", (e) => iniciar(e.touches[0].clientX), { passive: true });
+  window.addEventListener("touchmove", (e) => mover(e.touches[0].clientX), { passive: true });
+  window.addEventListener("touchend", terminar);
+
+  // --- Música romántica (bolero suave Web Audio API + MP3 local) ---
+  const musicBtn = document.getElementById("musicBtn");
+  const audioFile = document.getElementById("audioFile");
+  const customAudio = document.getElementById("customAudio");
+  const musicPanel = document.getElementById("musicPanel");
+  const panelBtn = document.getElementById("panelBtn");
+  const closePanelBtn = document.getElementById("closePanelBtn");
+
+  let audioCtx = null, timer = null, playing = false, usingCustom = false, step = 0;
+
+  // Progresión romántica suave con acorde + melodía
+  const progression = [
+    [261.63, 329.63, 392.00], // Cmaj
+    [220.00, 261.63, 329.63], // Am
+    [174.61, 220.00, 261.63], // F
+    [196.00, 246.94, 392.00]  // G
+  ];
+  const melody = [523.25, 493.88, 440.00, 392.00, 440.00, 329.63, 349.23, 392.00];
+
+  function playChordStep() {
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    const chord = progression[Math.floor(step / 2) % progression.length];
+
+    chord.forEach((freq) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.022, now + 0.35);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 2.5);
+    });
+
+    const lead = audioCtx.createOscillator();
+    const leadGain = audioCtx.createGain();
+    lead.type = "triangle";
+    lead.frequency.setValueAtTime(melody[step % melody.length], now + 0.15);
+    leadGain.gain.setValueAtTime(0.0001, now + 0.15);
+    leadGain.gain.exponentialRampToValueAtTime(0.032, now + 0.3);
+    leadGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.5);
+    lead.connect(leadGain);
+    leadGain.connect(audioCtx.destination);
+    lead.start(now + 0.15);
+    lead.stop(now + 1.6);
+
+    step++;
+  }
+
+  function stopSynth() {
+    clearInterval(timer);
+    timer = null;
+  }
+
+  async function toggleMusic() {
+    if (usingCustom) {
+      if (customAudio.paused) {
+        await customAudio.play();
+        playing = true;
+        musicBtn.textContent = "⏸ Pausar";
+        musicBtn.classList.add("active");
+      } else {
+        customAudio.pause();
+        playing = false;
+        musicBtn.textContent = "🎵 Música";
+        musicBtn.classList.remove("active");
+      }
+      return;
+    }
+
+    if (!playing) {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AC();
+      }
+      if (audioCtx.state === "suspended") await audioCtx.resume();
+      playChordStep();
+      timer = setInterval(playChordStep, 1150);
+      playing = true;
+      musicBtn.textContent = "⏸ Pausar";
+      musicBtn.classList.add("active");
+    } else {
+      stopSynth();
+      playing = false;
+      musicBtn.textContent = "🎵 Música";
+      musicBtn.classList.remove("active");
+    }
+  }
+
+  musicBtn.addEventListener("click", toggleMusic);
+
+  // Primer toque en la página intenta activar el audio si aún no sonaba
+  window.addEventListener("pointerdown", () => {
+    if (!playing && !usingCustom && audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume();
+    }
+  }, { passive: true });
+
+  audioFile.addEventListener("change", async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    stopSynth();
+    usingCustom = true;
+    customAudio.src = URL.createObjectURL(file);
+    try {
+      await customAudio.play();
+      playing = true;
+      musicBtn.textContent = "⏸ Pausar";
+      musicBtn.classList.add("active");
+    } catch {
+      playing = false;
+      musicBtn.textContent = "🎵 Música";
+      musicBtn.classList.remove("active");
+    }
+  });
+
+  panelBtn.addEventListener("click", () => musicPanel.classList.toggle("open"));
+  closePanelBtn.addEventListener("click", () => musicPanel.classList.remove("open"));
+</script>
+</body>
+</html>
